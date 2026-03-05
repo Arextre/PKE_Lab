@@ -219,4 +219,3 @@ After all these, you can proceed to work on lab1_2.
 
 
 That's all. Hope you enjoy!
-

@@ -29,16 +29,16 @@ ssize_t sys_user_print(const char* buf, size_t n) {
 ssize_t sys_user_exit(uint64 code) {
   uint64 tid = read_tp();
   sprint("hartid = %ld: User exit with code:%d.\n", tid, code);
+
+  static volatile int exit_barrier = 0;
+  sync_barrier(&exit_barrier, NCPU);
+  
+  if (tid == 0) {
   // in lab1, PKE considers only one app (one process). 
   // therefore, shutdown the system when the app calls exit()
   sprint("hartid = %ld: shutdown with code:%d.\n", tid, code);
-  shutdown(code);
-  static volatile int exit_barrier = 0;
-  sync_barrier(&exit_barrier, NCPU);
-  if (tid == 0) {
     shutdown(code);
   }
-  else while(1);
   return 0;
 }
 
